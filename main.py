@@ -1,45 +1,55 @@
 #!/usr/bin/env python3
-"""Dog text entry: validate one funny text message and save it as entry.txt."""
+"""Write the dog's text message to entry.txt.
+
+The joke is a tiny resignation letter: one piece of ham slipped under
+the table, and the dog's loyalty quietly changes employer. The owner
+is still the favorite human — grandma simply pays better, and she has
+never once said the word that ends every good meal.
+"""
 
 import os
 import sys
 
-TEXT_MESSAGE = (
-    "update: I barked at the mailman, protected the house, ate the evidence "
-    "(one sock). walkies now or I tell everyone you talk to the plants."
+# One line, texting voice, well inside the 160-character cap. The
+# softener in the middle ("still my favorite") is what makes the
+# betrayal land as comedy instead of cruelty.
+DOG_TEXT = (
+    "grandma slipped me ham under the table. I work for grandma now. "
+    "you're still my favorite human, but she pays in ham and never "
+    "says 'diet.'"
 )
-CHARACTER_LIMIT = 160
+MAX_CHARS = 160
 
 
-def check_message(text: str) -> None:
-    # Guard the three rules the competition cares about: present, one
-    # line, and short enough to read like a real text from a real dog.
+def validate(text: str) -> None:
+    """Enforce the competition gate before anything is written."""
     if not text.strip():
-        raise ValueError("text message is empty")
+        raise ValueError("entry must not be empty")
     if "\n" in text or "\r" in text:
-        raise ValueError("text message must stay on one line")
-    if len(text) > CHARACTER_LIMIT:
-        raise ValueError(f"text is {len(text)} chars, limit is {CHARACTER_LIMIT}")
+        raise ValueError("entry must be a single line")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"entry is {len(text)} chars, cap is {MAX_CHARS}")
 
 
-def save_message(text: str) -> str:
-    preferred = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    for folder in (preferred, "output"):
+def write_entry(text: str) -> str:
+    """Save to /output/entry.txt, falling back to ./output/entry.txt."""
+    candidates = [os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "output"]
+    for folder in candidates:
         try:
             os.makedirs(folder, exist_ok=True)
-            destination = os.path.join(folder, "entry.txt")
-            with open(destination, "w", encoding="utf-8") as handle:
+            path = os.path.join(folder, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
                 handle.write(text)
-            return destination
+            return path
         except OSError:
             continue
-    raise OSError("could not write entry.txt anywhere")
+    raise OSError("no writable output folder found")
 
 
 def main() -> int:
-    check_message(TEXT_MESSAGE)
-    destination = save_message(TEXT_MESSAGE)
-    print(f"saved {len(TEXT_MESSAGE)} characters to {destination}")
+    validate(DOG_TEXT)
+    destination = write_entry(DOG_TEXT)
+    print(f"entry written: {len(DOG_TEXT)} chars -> {destination}")
     return 0
 
 
