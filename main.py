@@ -12,6 +12,8 @@ CHARACTER_LIMIT = 160
 
 
 def check_message(text: str) -> None:
+    # Guard the three rules the competition cares about: present, one
+    # line, and short enough to read like a real text from a real dog.
     if not text.strip():
         raise ValueError("text message is empty")
     if "\n" in text or "\r" in text:
