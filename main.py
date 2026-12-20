@@ -10,9 +10,11 @@ never once said the word that ends every good meal.
 import os
 import sys
 
-# One line, texting voice, well inside the 160-character cap. The
+# One line, texting voice, 138 of the 160 characters allowed. Three
+# beats: the bribe, the resignation, and the diet punchline. The
 # softener in the middle ("still my favorite") is what makes the
-# betrayal land as comedy instead of cruelty.
+# betrayal land as comedy instead of cruelty — the dog is not angry,
+# he has simply accepted a better offer.
 DOG_TEXT = (
     "grandma slipped me ham under the table. I work for grandma now. "
     "you're still my favorite human, but she pays in ham and never "
